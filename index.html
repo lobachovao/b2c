@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr.Grill — оптові ціни з безкоштовною доставкою додому</title>
+<style>
+/* =========================================================
+   ТОКЕНИ
+   ========================================================= */
+:root{
+  --accent:#ED1C24;            /* базовий червоний Mr.Grill */
+  --accent-dark:#C9151C;
+  --accent-soft:#FDE8E9;
+  --gold:#ECB35D;              /* телефон у футері */
+  --ink:#0D0802;
+  --ink-2:#0D0802;
+  --ink-3:#949290;
+  --bg:#F5F4F3;
+  --surface:#FFFFFF;
+  --surface-2:#F0EEEB;
+  --line:#D4D2D0;
+  --footer:#140E0A;
+  --radius-l:12px;             /* великі об'єкти */
+  --radius-s:5px;              /* дрібні об'єкти */
+  --radius-btn:6px;            /* усі кнопки */
+  --container:1600px;          /* 1520 контент + 2×40 поля */
+  --gutter:40px;
+  --header-h:88px;
+  --font:'Century Gothic',CenturyGothic,'URW Gothic','URW Gothic L',AppleGothic,Futura,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:16px;color:var(--ink);background:var(--bg);line-height:1.4;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+section{scroll-margin-top:var(--header-h)}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- типографіка ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.h1{font-size:clamp(40px,5.6vw,92px);line-height:1;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
+.h2{font-size:56px;line-height:1.1;font-weight:700;letter-spacing:0}
+.h3{font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-2px}
+.h5{font-size:24px;line-height:1.2;font-weight:700}
+.lead{font-size:20px;line-height:1.4;color:var(--ink-2)}
+.accent{color:var(--accent)}
+
+
+/* ---------- плавна поява секцій при скролі ---------- */
+.reveal-on .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal-on .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal-on .rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 32px;border-radius:var(--radius-btn);font-weight:700;font-size:16px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-outline-white{border:1px solid rgba(255,255,255,.85);color:#fff}
+.btn-outline-white:hover{background:#fff;color:var(--ink)}
+.btn-outline{border:1px solid var(--ink);color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+
+/* =========================================================
+   HEADER (як на mrgrill.ua)
+   ========================================================= */
+.header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid transparent;transition:border-color .2s}
+.header.scrolled{border-color:var(--line)}
+.header-in{display:flex;align-items:center;gap:22px;height:var(--header-h);padding:0 32px}
+.h-burger{width:40px;height:40px;display:grid;place-items:center}
+.h-burger .icon{width:26px;height:26px}
+.h-logo{color:var(--accent);display:block;width:116px;height:61px}
+.h-logo svg{width:100%;height:100%;fill:currentColor}
+.h-catalog{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 18px;border-radius:var(--radius-btn);background:var(--accent);color:#fff;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.02em}
+.h-catalog .grid4{display:grid;grid-template-columns:4px 4px;gap:5px}
+.h-catalog .grid4 i{width:4px;height:4px;border-radius:50%;background:#fff}
+.h-catalog .chev{margin-left:8px}
+.h-biz{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 20px;border-radius:var(--radius-btn);border:1px solid var(--line);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.02em}
+.h-nav{display:flex;gap:22px;margin-left:8px}
+.h-nav a{font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.01em;transition:color .2s}
+.h-nav a:hover{color:var(--accent)}
+.h-right{margin-left:auto;display:flex;align-items:center;gap:22px}
+.h-phone{font-weight:700;font-size:19px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.h-lang{font-weight:700;font-size:15px;display:flex;align-items:center;gap:4px}
+.h-icons{display:flex;gap:18px;margin-left:12px}
+.h-icons a{position:relative;width:28px;height:28px;display:grid;place-items:center}
+.h-icons .icon{width:25px;height:25px}
+.chev{width:14px;height:14px;stroke-width:2.4}
+
+/* мобільне меню */
+.mnav{position:fixed;inset:0;z-index:60;background:#fff;padding:20px 20px 32px;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .35s ease;visibility:hidden;overflow:auto}
+.mnav.open{transform:none;visibility:visible}
+.mnav-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.mnav a.l{font-size:18px;font-weight:700;text-transform:uppercase;padding:16px 0;border-bottom:1px solid var(--line)}
+.mnav .bottom{margin-top:auto;padding-top:24px;display:grid;gap:12px}
+
+/* =========================================================
+   HERO-СЛАЙДЕР
+   ========================================================= */
+.hero{position:relative;height:calc(100vh - var(--header-h));min-height:600px;max-height:900px;color:#fff;overflow:hidden;background:#140E0A}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
+.slide.active img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,6,4,.85) 0%,rgba(10,6,4,.68) 55%,rgba(10,6,4,.55) 100%)}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:88px}
+.caption{max-width:820px;transition:opacity .45s ease,transform .45s ease}
+.caption.out{opacity:0;transform:translateY(12px)}
+.hero .h1{font-size:clamp(34px,3.8vw,60px);line-height:1.05}
+.hero .h1 span{color:var(--accent)}
+.hero-sub{font-size:16px;max-width:560px;margin:12px 0 36px;color:rgba(255,255,255,.85)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-ctas .btn{min-width:200px}
+.dots{position:absolute;z-index:3;left:0;right:0;bottom:36px;display:flex;justify-content:center;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .3s,transform .3s;position:relative}
+.dot::after{content:"";position:absolute;inset:-8px}
+.dot.active{background:#fff;transform:scale(1.35)}
+
+/* =========================================================
+   СЕКЦІЇ
+   ========================================================= */
+.sec{padding:96px 0 0}
+.anchors{background:#fff;border-bottom:1px solid #E8E6E3}
+.anchors-in{display:flex;justify-content:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding-top:14px;padding-bottom:14px}
+.anchors-in::-webkit-scrollbar{display:none}
+.anchors a{flex:none;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);white-space:nowrap;transition:color .2s}
+.anchors a:hover{color:var(--accent)}
+@media (max-width:1100px){.anchors-in{justify-content:flex-start}}
+@media (max-width:760px){.anchors a{padding:8px 14px;font-size:14px}}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:64px}
+.sec-head .eyebrow{margin-bottom:18px}
+
+/* ---- SPLIT: ліва частина фіксована, права скролиться ---- */
+.split{display:grid;grid-template-columns:5fr 7fr;gap:96px;align-items:start}
+.split-left{position:sticky;top:calc(var(--header-h) + 40px)}
+.split-left .lead{margin-top:20px;max-width:560px}
+.split-left .lead+.lead{margin-top:12px}
+.split-left .h2{margin-top:0}
+.split-left .media{margin-top:36px;border-radius:var(--radius-l);overflow:hidden;height:clamp(240px,40vh,440px);background:var(--surface-2)}
+.split-left .media img{width:100%;height:100%;object-fit:cover}
+.split-left .btn{margin-top:28px}
+.split-right{display:flex;flex-direction:column;gap:20px}
+.track{display:flex;flex-direction:column;gap:20px;will-change:transform}
+/* закріплена секція: ліва частина стоїть, права прокручується в межах її верхньої грані */
+.split.pin{position:sticky;top:calc(var(--header-h) + 32px);height:calc(100vh - var(--header-h) - 64px);align-items:stretch}
+.split.pin .split-left{position:static}
+.split.pin .split-right{overflow:hidden;border-radius:var(--radius-l);height:100%}
+
+.card{background:var(--surface);border-radius:var(--radius-l);padding:36px}
+.rows{background:var(--surface);border-radius:var(--radius-l);padding:8px 36px}
+.row{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;align-items:start;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .n{font-size:22px;font-weight:700;color:var(--accent);line-height:1.2;letter-spacing:-.01em}
+.row .ico{width:48px;height:48px;border-radius:var(--radius-s);background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.row h4{font-size:24px;font-weight:700;line-height:1.2}
+.row p{color:var(--ink-2);margin-top:6px;font-size:16px}
+.stat-row h4{font-weight:400}
+.stat-row h4 b{font-weight:700;color:var(--ink);font-size:26px;margin-right:4px;letter-spacing:-.01em}
+.note{margin-top:14px;display:inline-flex;gap:8px;align-items:flex-start;font-size:14px;background:var(--accent-soft);color:var(--accent-dark);padding:10px 14px;border-radius:var(--radius-s);font-weight:700}
+
+/* про нас */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stat{background:var(--surface);border-radius:var(--radius-l);padding:32px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.stat .n{font-size:clamp(44px,4vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.stat .n small{font-size:.45em;color:var(--accent);margin-left:4px}
+.stat .t{font-size:15px;color:var(--ink-2);max-width:260px}
+.partners{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center}
+.partners span{font-weight:700;font-size:18px;color:#B9B3AB;text-transform:uppercase}
+.card .label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:22px}
+
+/* доставка */
+.promo{background:var(--accent);color:#fff;border-radius:var(--radius-l);padding:40px}
+.promo .big{font-size:clamp(40px,4vw,64px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.promo p{color:rgba(255,255,255,.88);margin-top:14px;font-size:17px;max-width:460px}
+.meter{margin-top:32px}
+.meter .r{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;margin-bottom:10px}
+.meter .bar{height:8px;background:rgba(255,255,255,.28);border-radius:var(--radius-s);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:62%;background:#fff;border-radius:var(--radius-s)}
+.cities-band{margin-top:96px;background:var(--accent);color:#fff}
+.cb-in{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:56px;padding-bottom:56px}
+.cb-label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:20px}
+.cities{display:flex;flex-wrap:wrap;gap:10px}
+.cities span{font-size:16px;font-weight:700;padding:12px 22px;border-radius:var(--radius-btn);border:1px solid rgba(255,255,255,.55)}
+.cb-btn{background:#fff;color:var(--ink);flex:none}
+.cb-btn:hover{background:var(--ink);color:#fff}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--accent);margin-top:22px}
+
+/* оплата */
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{background:var(--surface);border-radius:var(--radius-l);padding:32px;min-height:260px;display:flex;flex-direction:column}
+.pcard .ico{width:48px;height:48px;border-radius:var(--radius-s);background:var(--surface-2);display:grid;place-items:center;margin-bottom:auto}
+.pcard h4{font-size:20px;font-weight:700;margin-top:40px}
+.pcard p{font-size:15px;color:var(--ink-2);margin-top:10px}
+.row .pill{display:inline-block;vertical-align:middle;margin-left:8px;font-size:11px;font-weight:700;padding:4px 8px;border-radius:var(--radius-s);background:var(--accent);color:#fff}
+.pcard .pill{align-self:flex-start;font-size:12px;font-weight:700;padding:5px 10px;border-radius:var(--radius-s);background:var(--accent);color:#fff;margin-top:14px}
+
+/* рецепти */
+.occasions{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.occ{position:relative;border-radius:var(--radius-l);overflow:hidden;color:#fff;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;isolation:isolate;background:#2b1d1a;cursor:pointer;text-align:left}
+.occ>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.occ:hover>img{transform:scale(1.05)}
+.occ::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.78) 100%)}
+.occ .meta{position:absolute;top:22px;left:22px;display:flex;gap:6px}
+.occ .meta span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:var(--radius-s);background:rgba(255,255,255,.92);color:var(--ink)}
+.occ .go{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:var(--radius-btn);background:var(--accent);display:grid;place-items:center;transition:transform .25s,background .2s}
+.occ:hover .go{transform:rotate(45deg);background:var(--accent-dark)}
+.occ h3{font-size:24px;font-weight:700;line-height:1.2}
+.occ p{font-size:15px;opacity:.85;margin-top:6px}
+.occ .cnt{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:700}
+.occ .cnt::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* поп-ап рецепта */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none}
+.modal.open{visibility:visible;pointer-events:auto}
+.modal-bg{position:absolute;inset:0;background:rgba(10,6,4,.6);opacity:0;transition:opacity .3s}
+.modal.open .modal-bg{opacity:1}
+.sheet{position:relative;width:min(1080px,100%);max-height:calc(100vh - 48px);background:var(--bg);border-radius:var(--radius-l);display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;transform:translateY(24px);opacity:0;transition:transform .35s ease,opacity .3s}
+.modal.open .sheet{transform:none;opacity:1}
+.sheet-img{position:relative;background:#2b1d1a}
+.sheet-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet-body{display:flex;flex-direction:column;min-height:0;max-height:calc(100vh - 48px)}
+.sheet-head{padding:36px 36px 20px}
+.sheet-head .eyebrow{margin-bottom:12px}
+.sheet-head h3{font-size:30px;font-weight:700;line-height:1.15}
+.sheet-head p{color:var(--ink-2);margin-top:10px}
+.x{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border-radius:var(--radius-btn);background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sheet-scroll{overflow:auto;padding:0 36px;flex:1}
+.sheet-scroll .label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.thumb{width:72px;height:72px;border-radius:var(--radius-s);background:#fff;display:grid;place-items:center;overflow:hidden;color:var(--accent)}
+.thumb{border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:contain;padding:4px}
+.thumb svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.item h5{font-size:16px;font-weight:700;line-height:1.3}
+.item .sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+.item .pr{font-size:14px;font-weight:700;margin-top:6px}
+.item .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.item .sum{font-weight:700;font-size:16px;white-space:nowrap}
+.step{display:flex;align-items:center;height:44px;border:1px solid var(--line);border-radius:var(--radius-btn);background:#fff}
+.step button{width:40px;height:100%;display:grid;place-items:center;font-size:20px;color:var(--ink)}
+.step button:first-child{color:var(--ink-3)}
+.step b{min-width:28px;text-align:center;font-size:16px}
+.item.zero{opacity:.45}
+.steps-list{list-style:none;counter-reset:s;padding:6px 0 10px}
+.steps-list li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
+.steps-list li::before{content:counter(s,decimal-leading-zero);font-weight:700;color:var(--accent)}
+.steps-list li:last-child{border-bottom:0}
+.sheet-foot{padding:20px 36px 28px;border-top:1px solid var(--line);background:var(--bg)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-weight:700}
+.total span{color:var(--ink-3);font-size:14px}
+.total b{font-size:24px}
+.foot-btns{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.foot-btns .btn{width:100%;padding:0 20px}
+.btn-outline-dark{border:1px solid var(--ink);color:var(--ink)}
+.btn-outline-dark:hover{background:var(--ink);color:#fff}
+body.lock{overflow:hidden}
+
+/* кошик у хедері + тост */
+.h-icons .badge{position:absolute;top:-6px;right:-8px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .25s}
+.h-icons .badge.show{transform:scale(1)}
+.h-icons .badge.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.4)}}
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,calc(100% + 120px));opacity:0;background:var(--ink);color:#fff;border-radius:var(--radius-btn);padding:14px 22px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:12px;transition:transform .35s ease,opacity .35s;white-space:nowrap}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast i{width:24px;height:24px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-style:normal}
+
+/* каталог */
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:var(--radius-btn);border:1px solid var(--line);display:grid;place-items:center;background:#fff;transition:.2s}
+.arrows button:hover{border-color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{height:44px;padding:0 22px;border-radius:var(--radius-btn);border:1px solid var(--line);font-weight:700;font-size:14px;background:#fff;transition:.2s}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 6px 14px;margin:-6px -6px 0}
+.rail::-webkit-scrollbar{display:none}
+
+/* картка товару — за макетом Figma (Item_V2) */
+.product{--p-ink:#0D0802;--p-gray:#949290;--p-red:#ED1C24;
+  scroll-snap-align:start;position:relative;background:#fff;border-radius:6px;display:flex;flex-direction:column;padding:0 14px 14px;color:var(--p-ink);
+  box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:box-shadow .25s}
+.product:hover{box-shadow:0 10px 24px rgba(0,0,0,.14),0 3px 1px rgba(0,0,0,.04)}
+.product .img{position:relative;margin:0 -14px;aspect-ratio:300/236;border-radius:6px;background:#fff}
+.product .img img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.product .img img.pack{object-fit:contain;padding:18px 18px 6px}
+.product .fav{position:absolute;top:0;right:0;width:40px;height:40px;display:grid;place-items:center;color:var(--p-gray);transition:color .2s}
+.product .fav:hover,.product .fav.on{color:var(--p-red)}
+.product .fav svg{width:40px;height:40px}
+.product .tag{position:absolute;top:10px;left:14px;font-size:11px;font-weight:700;text-transform:uppercase;padding:5px 9px;border-radius:4px;background:var(--p-red);color:#fff}
+.product .tag.dark{background:var(--p-ink)}
+.product .img img.tag-img{position:absolute;top:10px;left:10px;width:auto;height:44px;padding:0;object-fit:contain;border-radius:0;z-index:1}
+.price-badge{position:absolute;right:20px;bottom:0;width:72px;height:72px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(0 10px 7.5px rgba(50,25,26,.1));line-height:1.1}
+.price-badge .v{display:flex;align-items:flex-start;font-weight:700;font-size:20px}
+.price-badge .v sup{font-size:11px;line-height:1.5;margin-left:1px;border-bottom:1px solid currentColor;padding-bottom:0}
+.price-badge .u{font-size:11px;font-weight:700;margin-top:2px}
+.product .info{display:flex;flex-direction:column;gap:4px;padding:16px 0 18px;flex:1}
+.product h4{font-size:14px;font-weight:700;line-height:1.4;text-transform:uppercase}
+.product .spec{font-size:12px;color:var(--p-ink)}
+.buy-btn{height:48px;border-radius:var(--radius-btn);display:flex;align-items:center;justify-content:center;gap:20px;font-size:14px;font-weight:700;text-transform:uppercase;line-height:1.4;color:var(--p-ink);transition:background .2s}
+.buy-btn:hover{background:var(--accent-soft)}
+.buy-btn img{width:22px;height:20px}
+.product.out .img img{filter:grayscale(1);opacity:.55}
+.product.out .buy-btn{color:var(--p-gray)}
+
+/* категорії: SVG продукта в білому колі з легкою тінню */
+.cat-banner{position:relative;margin-top:96px;color:#fff;isolation:isolate;overflow:hidden;background:#2b1d1a}
+.cat-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cat-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,6,4,.82),rgba(10,6,4,.55) 55%,rgba(10,6,4,.25))}
+.cbn-in{padding-top:64px;padding-bottom:64px}
+.cat-banner .h1{font-size:clamp(32px,3.6vw,56px);line-height:1.05}
+.cat-banner p{font-size:16px;color:rgba(255,255,255,.85);max-width:520px;margin:14px 0 32px}
+.cat-strip{margin-top:96px}
+.pcats{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;margin:40px -12px 0;padding:0 12px 20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.pcats::-webkit-scrollbar{display:none}
+.pcats>.pcat{scroll-snap-align:start}
+.pcat-cnt{white-space:nowrap}
+.pcat{position:relative;display:flex;flex-direction:column;margin-top:73px;padding:0 20px 20px;background:#fff;border-radius:.375rem;height:352px;color:#0D0802;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:box-shadow .2s}
+.pcat:hover{box-shadow:0 10px 24px rgba(0,0,0,.14),0 3px 1px rgba(0,0,0,.04)}
+.pcat-img{height:220px;margin:-73px -20px 0;display:grid;place-items:center;transition:transform .3s}
+.pcat:hover .pcat-img{transform:translateY(-6px)}
+.pcat-img{padding:10px 30px}
+.pcat-img{display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.pcat-trio img{height:100%;max-height:100%;width:auto;margin:0 -10px}
+.pcat-trio img:nth-child(2){position:relative;z-index:1}
+.pcat-img img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.pcat-img span{width:60%;height:150px;border-radius:var(--radius-l);border:1.5px dashed var(--line);display:grid;place-items:center;font-size:13px;color:var(--ink-3);background:#fff}
+.pcat h5{font-size:24px;font-weight:700;line-height:1.2;text-transform:uppercase;margin-top:12px;max-width:300px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcat-foot{margin-top:auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pcat-cnt{font-size:20px;line-height:1.4}
+.pcat-btn{height:48px;padding:0 20px;display:inline-flex;align-items:center;border:1px solid #D4D2D0;border-radius:var(--radius-btn);font-size:14px;font-weight:700;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.pcat:hover .pcat-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.cs-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.cs-link{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;font-size:16px;font-weight:700;color:var(--accent)}
+.cs-link .icon{width:18px;height:18px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.cat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;transition:color .2s}
+.cat .circle{flex:none;width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--accent);box-shadow:0 10px 15px rgba(50,25,26,.1),0 2px 4px rgba(50,25,26,.06);transition:transform .25s,box-shadow .25s}
+.cat:hover .circle{transform:translateY(-4px);box-shadow:0 16px 24px rgba(50,25,26,.14),0 2px 4px rgba(50,25,26,.06)}
+.cat .circle svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cat h5{font-size:15px;font-weight:700;line-height:1.3;max-width:170px}
+.cat:hover h5{color:var(--accent)}
+.cat span{font-size:13px;color:var(--ink-3);display:block;margin-top:4px}
+
+/* відгуки */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:#fff;border-radius:var(--radius-l);padding:32px;display:flex;flex-direction:column;gap:24px}
+.review .stars{color:#F2B356;letter-spacing:2px}
+.review p{font-size:17px}
+.review .who{margin-top:auto;font-size:14px;color:var(--ink-3)}
+.review .who b{display:block;color:var(--ink);font-size:16px}
+.ph-note{font-size:12px;color:var(--ink-3);margin-top:16px}
+
+.review-row{padding:28px 0;border-bottom:1px solid var(--line)}
+.review-row:last-child{border-bottom:0}
+.review-row .stars,.rating .stars{color:#F2B356;letter-spacing:2px;font-size:14px}
+.review-row p{font-size:16px;line-height:1.4;margin:10px 0 12px}
+.review-row .who{font-size:14px;color:var(--ink-3)}
+.review-row .who b{color:var(--ink)}
+.rating{display:flex;align-items:center;gap:16px;margin-top:32px}
+.rating b{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.rating span{font-size:14px;color:var(--ink-3)}
+/* FAQ */
+.faq{background:#fff;border-radius:var(--radius-l);padding:8px 36px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:last-child{border-bottom:0}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0;text-align:left;font-size:20px;line-height:1.4;font-weight:700}
+.faq-q .pm{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+.faq-item.open .pm{background:var(--accent);color:#fff;border-color:var(--accent);transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 56px 28px 0;color:var(--ink-2)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.contact-card{margin-top:0}
+.contact-card p{font-size:20px}
+.contact-card p{color:var(--ink-2);margin:8px 0 20px}
+
+/* фінальний CTA */
+.final{margin:96px 0 0}
+.final-card{position:relative;border-radius:0;overflow:hidden;color:#fff;padding:120px var(--gutter);text-align:center;isolation:isolate;background:#2b1d1a}
+.final-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.final-card::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,6,4,.68)}
+.final-card .h1{font-size:clamp(34px,4.4vw,68px)}
+.final-card p{color:rgba(255,255,255,.85);font-size:19px;margin:20px auto 36px;max-width:560px}
+.final-card .hero-ctas{justify-content:center}
+
+/* =========================================================
+   FOOTER (як на mrgrill.ua)
+   ========================================================= */
+.footer{background:var(--footer);color:#fff;border-radius:0;overflow:hidden}
+.footer-in{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.1fr;gap:40px;padding-top:56px;position:relative}
+.f-label{font-size:15px;color:#9A928B;text-transform:uppercase;margin-bottom:10px}
+.f-phone{font-size:28px;font-weight:700;color:var(--gold)}
+.f-mail{font-weight:700;font-size:16px;text-transform:uppercase;margin-top:6px;display:block}
+.f-hours{font-weight:700;font-size:16px}
+.f-medal{width:132px;margin:28px 0 30px}
+.f-copy{font-size:13px;color:#9A928B;text-transform:uppercase;line-height:1.6;padding-bottom:40px}
+.f-copy a{text-decoration:underline}
+.f-links{list-style:none;display:grid;gap:14px;align-content:start}
+.f-links a{font-weight:700;font-size:16px;text-transform:uppercase;transition:color .2s}
+.f-links a:hover{color:var(--gold)}
+.f-by{font-size:13px;color:#9A928B;margin-top:auto;padding-bottom:40px}
+.f-by b{color:#fff}
+.f-col{display:flex;flex-direction:column}
+.socials{display:flex;gap:20px}
+.socials a{width:60px;height:60px;border-radius:50%;border:1px solid #3A322C;display:grid;place-items:center;transition:border-color .2s}
+.socials a:hover{border-color:#fff}
+.socials svg{width:20px;height:20px;fill:#fff}
+.f-app{margin-top:auto;padding-bottom:40px}
+.stores{display:grid;gap:12px;max-width:216px}
+.store{height:58px;border-radius:var(--radius-btn);border:1px solid #3A322C;display:flex;align-items:center;gap:12px;padding:0 18px;transition:border-color .2s}
+.store:hover{border-color:#fff}
+.store small{display:block;font-size:10px;opacity:.8;line-height:1}
+.store b{font-size:20px;font-weight:500;line-height:1.1}
+.store svg{width:26px;height:26px;fill:#fff;flex:none}
+.f-phone-img{position:absolute;bottom:0;left:52%;width:300px;pointer-events:none}
+
+/* плаваючі кнопки (як на сайті) */
+.floats{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fl{width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(237,28,36,.6)}
+.fl.call{box-shadow:0 0 0 10px rgba(237,28,36,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 16px rgba(237,28,36,.08)}}
+.fl-up{width:60px;height:84px;border-radius:30px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s}
+.fl-up.show{opacity:1;pointer-events:auto}
+
+/* =========================================================
+   АДАПТИВ
+   ========================================================= */
+.h-biz,.h-nav a,.h-catalog{white-space:nowrap}
+@media (max-width:1800px){ .h-nav a:nth-child(3){display:none} }
+@media (max-width:1660px){ .h-nav a:nth-child(1){display:none} }
+@media (max-width:1480px){ .h-nav{display:none} }
+@media (max-width:1100px){
+  .h2{font-size:44px}
+  .h3{font-size:32px;letter-spacing:-1px}
+  .lead{font-size:18px}
+  .row h4{font-size:20px}
+  .pcats{grid-auto-columns:calc((100% - 24px)/2)}
+  :root{--gutter:28px}
+  .h-biz,.h-lang{display:none}
+  .split{grid-template-columns:1fr;gap:36px}
+  .split-left{position:static;max-width:760px}
+  .occasions{grid-template-columns:1fr 1fr}
+  .rail{grid-auto-columns:calc((100% - 40px)/3)}
+  .reviews{grid-template-columns:1fr 1fr}
+  .footer-in{grid-template-columns:1fr 1fr}
+  .f-phone-img{display:none}
+}
+@media (max-width:760px){
+  .h2{font-size:32px}
+  .cs-head{flex-direction:column;align-items:flex-start;gap:8px}
+  .slide img{object-position:72% center}
+  .h3{font-size:26px;letter-spacing:-.5px}
+  .lead{font-size:16px}
+  .row h4{font-size:18px}
+  :root{--gutter:16px;--header-h:64px}
+  .header-in{padding:0 12px;gap:10px}
+  .h-logo{width:78px;height:41px}
+  .h-catalog,.h-phone{display:none}
+  .h-right{gap:12px}
+  .h-icons{gap:14px;margin-left:0}
+  .h-icons .hide-m{display:none}
+  .h-icons .icon{width:23px;height:23px}
+
+  .hero{height:calc(100svh - var(--header-h));min-height:560px}
+  .hero-in{padding-bottom:64px}
+  .hero::after{background:linear-gradient(180deg,rgba(10,6,4,.5) 0%,rgba(10,6,4,.7) 45%,rgba(10,6,4,.9) 100%)}
+  .hero-sub{font-size:16px;margin:10px 0 24px}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%}
+  .dots{bottom:28px}
+
+  .sec{padding-top:56px}
+  .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:32px}
+  .sec-head .arrows{display:none}
+  .split{grid-template-columns:1fr;gap:28px}
+  .split-left{position:static}
+  .split-left .media{height:auto;aspect-ratio:16/10;margin-top:24px}
+  .split-left .btn{width:100%}
+  .card,.promo,.pcard,.review{padding:24px}
+  .rows,.faq{padding:4px 20px}
+  .row{grid-template-columns:40px 1fr;gap:14px;padding:24px 0}
+  .row h4{font-size:18px}
+  .row p{font-size:15px}
+  .stats{gap:12px}
+  .stat{padding:20px;min-height:150px}
+  .stat .t{font-size:13px}
+  .pay{grid-template-columns:1fr;gap:12px}
+  .pcard{min-height:auto}
+  .pcard h4{margin-top:24px}
+  .occasions{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter);gap:12px}
+  .occasions::-webkit-scrollbar{display:none}
+  .occ{scroll-snap-align:start}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter)*-1) 20px;padding:0 var(--gutter)}
+  .tab{flex:none}
+  .rail{grid-auto-columns:74%;gap:12px;margin:-6px calc(var(--gutter)*-1) 0;padding:6px var(--gutter) 14px;scroll-padding:0 var(--gutter)}
+  .cat-strip{margin-top:56px}
+  .pcats{grid-auto-columns:78%;gap:12px;margin:24px calc(var(--gutter)*-1) 0;padding:0 var(--gutter) 16px;scroll-padding:0 var(--gutter)}
+  .pcat{margin-top:60px;padding:0 16px 16px;height:320px}
+  .pcat-img{height:190px;margin:-60px -16px 0;padding:8px 24px}
+  .pcat h5{font-size:20px}
+  .pcat-cnt{font-size:16px}
+  .pcat-btn{height:42px;font-size:12px;padding:0 14px}
+  .cat-banner{margin-top:56px}
+  .cat-banner .h1 br{display:none}
+  .cbn-in{padding-top:44px;padding-bottom:44px}
+  .cat-banner .btn{width:100%}
+  .cats{grid-template-columns:1fr 1fr;row-gap:28px;margin-top:28px}
+  .cat .circle{width:84px;height:84px}
+  .cat .circle svg{width:40px;height:40px}
+  .cat h5{font-size:13px}
+  .reviews{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter);gap:12px}
+  .review{scroll-snap-align:start}
+  .faq-q{font-size:16px;padding:20px 0}
+  .faq-a p{padding-right:0}
+  .final{margin:56px 0 0}
+  .final-card{padding:56px 22px}
+  .final-card p{font-size:16px}
+  .final-card .hero-ctas{flex-direction:column}
+  .footer-in{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .f-copy,.f-app{padding-bottom:0}
+  .f-by{padding-bottom:0;margin-top:16px}
+  .footer-in{padding-bottom:110px}
+  .sheet{grid-template-rows:150px 1fr}
+  .sheet-body{max-height:calc(92svh - 150px)}
+  .modal{padding:0;place-items:end stretch}
+  .sheet{grid-template-columns:1fr;grid-template-rows:180px 1fr;border-radius:var(--radius-l) var(--radius-l) 0 0;max-height:92svh;transform:translateY(100%)}
+  .sheet-body{max-height:calc(92svh - 180px)}
+  .sheet-head{padding:22px 20px 12px}
+  .sheet-head h3{font-size:22px}
+  .sheet-head p{font-size:14px}
+  .sheet-scroll{padding:0 20px}
+  .item{grid-template-columns:56px 1fr;gap:12px}
+  .thumb{width:56px;height:56px}
+  .item .right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .sheet-foot{padding:14px 20px 20px}
+  .foot-btns{grid-template-columns:1fr}
+  .toast{bottom:84px;font-size:13px}
+  .occ{padding:20px}
+  .cities-band{margin-top:56px}
+  .cb-in{flex-direction:column;align-items:flex-start;padding-top:36px;padding-bottom:36px;gap:24px}
+  .cb-btn{width:100%}
+  .cities span{font-size:14px;padding:9px 16px}
+  .stat-row h4 b{font-size:22px}
+  .floats{right:14px;bottom:14px}
+  .fl{width:52px;height:52px}
+  .fl-up{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- спрайт логотипа (з mrgrill.ua) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 130 68"><path d="m7.468 68-.546-.219-1.13-1.022-1.53-1.496-1.056-1.424-.947-1.825-.62-1.314-.692-1.46-.656-2.373L0 55.261v-7.555l.51-2.701.62-3.03.837-2.774L3.06 36.1l1.494-3.285 2.44-4.709 2.186-3.394 2.077-2.993 2.258-2.81 2.15-2.446 2.186-2.044 2.732-2.446.838-.62.838-.402 1.129-.328 2.331-.511 7.978-1.935.62-.036.364.11.364.547.62.949.874 1.788.583 1.387.364 1.643.328 2.007.036 2.482-.036 2.044-.182 2.008-.437 2.7-.11.658-.182.73-.328.328-.582.256-1.02.182-8.197 2.19-.51.11-.364-.073-.146-.256.073-.547.655-2.665.292-1.898.801-6.643-.036-2.336-.219-2.08-.145-.84-.146-.292-.219-.073-.4.183-.948 1.058-2.076 2.446-1.64 2.3-1.857 2.846-1.093 1.898-1.166 2.154-1.056 2.117-1.822 4.234-.692 2.117-.692 2.409-.583 3.248-.4 2.41-.256 2.518-.146 2.628.219 3.139.218 1.934.583 3.176.62 2.044.765 1.788.583 1.241.437.694.291.219h.292l.218-.328 1.02-1.57.802-1.643 1.13-2.482 1.128-3.03.984-2.7.801-2.81.62-1.79.291-1.532.292-1.716-.037-.584-.182-.255-.4-.037-.839.146-2.586.767-1.312.365-.655.146-.401-.037-.219-.219-.072-.182.182-1.132.51-2.591.073-.22.182-.328.218-.146.765-.255 17.122-4.453h.365l.291.11.073.364-.255 1.059-.62 2.263-.947 3.212-.728 2.19-1.312 3.723-1.748 3.394-.802 1.752-1.785 2.92-2.076 2.957-1.822 2.044-2.076 2.446L20 62.962l-1.967 1.679-1.057.694-.947.438-7.942 2.19-.619.036Zm45.027-42.596-2.258.511-.583.292-.328.256-.11.438-.364 2.007-1.348 6.46-1.238 5.877.036.329.255.073.365-.11.4-.474 1.421-1.606 1.749-2.336 1.348-2.701.837-2.044.766-3.285.29-2.336-.108-.986-.146-.401-.219-.146h-.218l-.547.182Zm3.753 36.464-1.276-1.752-9.143-12.483-.219-.292-.255-.146-.328.146-.182.365-.11.51-1.711 8.98-.146.584-.292.474-.619.183-3.934 1.022-3.315.876-.765.219-.401-.037-.255-.401.182-.84 2.077-9.782 1.457-7.117 1.275-7.118 2.186-10.293.145-.328.364-.256.984-.328 20.4-4.782.438-.036.364.182.255.511.146.73.073 1.57-.073 1.97-.437 2.738-.765 2.482-.875 2.3-1.02 2.007-1.238 1.825-.984 1.205-1.384 1.35-.802.803-1.056.876-1.166.913-.874.62-.146.22.037.328.291.438 1.785 2.117 1.895 2.044 7.213 8.249.072.255v.329l-.182.292-6.666 6.46-.292.256-.473.037-.255-.475Z"/><path d="m62.841 52.45-.145-.072-.073-.183v-.255l2.55-12.666 4.043-20.841.22-.548.327-.255.874-.183 7.286-1.679.547-.036.291.146.037.401-6.667 33.69-.219.657-.291.255-.547.146-7.978 1.46-.255-.036Zm13.37-2.773-.218-.183v-.547l2.149-10.33 3.133-16.57 1.056-6.133.073-.51.292-.33.51-.218 7.65-1.57h.546l.328.256v.657l-.729 3.65-4.845 25.221.11.438.364.11.474-.11.874-.51 2.04-1.132 1.712-1.168 1.822-1.935 1.857-1.861 1.713-2.19 1.056-1.57.802-1.46.255-.365.255-.146 1.675-.182h.583l.255.146.037.401-.51 2.628-2.04 10.257-.182.328-.438.183-7.213 1.57-13.734 2.92-1.275.255h-.437Zm27.541-5.95-.109-.292.109-.766 4.226-22.85 1.639-8.723.146-.547.255-.402.51-.255 7.687-1.314h.619l.291.182.073.475-.182.62-3.206 17.557-1.931 9.855v.438l.183.401h.364l.619-.182 1.712-.73 1.713-1.059-.037.037.037-.037 1.347-1.168 1.676-1.533 1.785-1.825 1.494-1.861 1.093-1.57.473-.876.219-.438.291-.219.51-.146 1.64-.11h.036v2.994l-1.785 9.855-.182.474-.364.402-.656.182-21.275 3.504-.692.037-.328-.11Zm-61.894-23.98-.219-.292v-.548l2.587-12.629.145-.438.255-.292.365-.182 2.95-.548h.51l.256.329.874 5 .146.62.145.147h.328l.292-.256.619-1.058 3.097-5.913.327-.365.365-.183 2.95-.51.401.109.073.292-2.15 10.84-.546 2.482-.182.365-.474.11-2.841.51-.328-.072-.146-.146.073-1.022.875-3.87.072-.437-.218-.22-.219.037-2.368 4.891-.728 1.387-.328.329-.364.073-.328-.256-.11-.328-.473-3.87-.146-.291-.219-.073-.218.11-.146.328-1.056 4.49-.146.474-.182.219-.437.146-2.623.547-.51-.036Zm22.768-16.79-.255.146-.182.255-.145.402-.328 1.46-.51 2.226-.073.62.073.256.109.073.255-.036.255-.073.474-.438.473-.694.474-.657.328-.876.255-.803.218-.876v-.62l-.182-.292-.291-.22H65.1l-.474.147Zm1.968 13.14-.365-.365-3.06-4.125-.255-.182-.255.036-.182.11-.182.365-.182.438-.255 1.934-.146.548-.255.401-.364.22-3.206.291-.255-.11v-.51l2.477-12.155.11-.693.218-.256.583-.182L69.217.036 69.799 0l.474.219.182.402.037 1.277-.11 1.132-.328.949-.327.803-.51.876-.693.949-.692.73-.583.438-.473.328-.328.22-.146.109-.073.182-.036.256.146.365.655.912 2.842 2.884.11.292-.037.401-2.441 2.19-.328.146-.546.037Z"/></symbol></svg>
+
+<!-- ======================= HEADER ======================= -->
+<header class="header" id="header">
+  <div class="header-in">
+    <button class="h-burger" id="burger" aria-label="Меню"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="#" class="h-logo" aria-label="Mr.Grill"><svg><use href="#logo"/></svg></a>
+    <a href="#catalog" class="h-catalog"><span class="grid4"><i></i><i></i><i></i><i></i></span>Каталог<svg class="icon chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+    <a href="#" class="h-biz"><svg class="icon" viewBox="0 0 24 24"><circle cx="14" cy="10" r="6"/><path d="M8.5 12.5A6 6 0 1 0 12 20M12 8h3.5a1.5 1.5 0 0 1 0 3H13m0 0h2.5a1.5 1.5 0 0 1 0 3H12"/></svg>Почати бізнес</a>
+    <nav class="h-nav">
+      <a href="#faq">Часті запитання</a>
+      <a href="#delivery">Доставка та оплата</a>
+      <a href="#">Оренда обладнання</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="h-right">
+      <a href="tel:+380503070791" class="h-phone">+38 (050) 307 07 91<svg class="icon chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+      <a href="#" class="h-lang">UA<svg class="icon chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+      <div class="h-icons">
+        <a href="#" aria-label="Пошук"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-5.5-5.5"/></svg></a>
+        <a href="#" aria-label="Кабінет" class="hide-m"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0"/></svg></a>
+        <a href="#" aria-label="Обране" class="hide-m"><svg class="icon" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></a>
+        <a href="#catalog" aria-label="Кошик"><svg class="icon" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="badge" id="cartBadge">0</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- мобільне меню -->
+<div class="mnav" id="mnav">
+  <div class="mnav-top">
+    <a href="#" class="h-logo"><svg><use href="#logo"/></svg></a>
+    <button class="h-burger" id="mclose" aria-label="Закрити"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <a class="l" href="#catalog">Каталог</a>
+  <a class="l" href="#">Почати бізнес</a>
+  <a class="l" href="#faq">Часті запитання</a>
+  <a class="l" href="#delivery">Доставка та оплата</a>
+  <a class="l" href="#">Оренда обладнання</a>
+  <a class="l" href="#contacts">Контакти</a>
+  <div class="bottom">
+    <a href="tel:+380503070791" class="btn btn-outline">+38 (050) 307 07 91</a>
+    <a href="#catalog" class="btn btn-primary">Замовити</a>
+  </div>
+</div>
+
+<main>
+<!-- ======================= HERO ======================= -->
+<!-- Фото тимчасові (Unsplash) — замінити на власні банери -->
+<section class="hero" id="hero" aria-roledescription="carousel">
+  <div class="slide active"><img src="assets/hero-school.jpg" alt="Дівчинка їсть бургер"></div>
+  <div class="slide"><img src="assets/hero-family.jpg" alt="Сімейна вечеря вдома"></div>
+  <div class="slide"><img src="assets/hero-office.jpg" style="object-position:center 30%" alt="Чоловік у сорочці тримає бургер і картоплю фрі"></div>
+  <div class="slide"><img src="assets/hero-friends.jpg" alt="Друзі разом їдять піцу"></div>
+  <div class="slide"><img src="assets/hero-delivery.jpg" alt="Водій передає замовлення"></div>
+
+  <div class="hero-in container">
+    <div class="caption" id="caption">
+      <h1 class="h1" id="capTitle">Смачний перекус<br><span>до школи</span></h1>
+      <p class="hero-sub" id="capSub">Бургери та хот-доги, які діти з’їдають до крихти. Справжнє м’ясо від виробника — за оптовою ціною.</p>
+    </div>
+    <div class="hero-ctas">
+      <a href="#catalog" class="btn btn-primary">Замовити</a>
+      <a href="#how" class="btn btn-outline-white">Детальніше</a>
+    </div>
+  </div>
+  <div class="dots" id="dots">
+    <button class="dot active" aria-label="Слайд 1"></button>
+    <button class="dot" aria-label="Слайд 2"></button>
+    <button class="dot" aria-label="Слайд 3"></button>
+    <button class="dot" aria-label="Слайд 4"></button>
+    <button class="dot" aria-label="Слайд 5"></button>
+  </div>
+</section>
+
+
+<!-- ======================= НАВІГАЦІЯ ПО СЕКЦІЯХ ======================= -->
+<nav class="anchors" aria-label="Розділи сторінки">
+  <div class="container anchors-in">
+    <a href="#about">Чому Mr.Grill</a>
+    <a href="#recipes">Що приготувати</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#delivery">Доставка</a>
+    <a href="#how">Як замовити</a>
+    <a href="#payment">Оплата</a>
+    <a href="#reviews">Відгуки</a>
+    <a href="#faq">Питання</a>
+  </div>
+</nav>
+
+<!-- ======================= ЧОМУ MR.GRILL (split) ======================= -->
+<section class="sec" id="about">
+  <div class="container split">
+    <div class="split-left">
+      <h2 class="h2">Ті самі хот-доги, що на АЗК, — тепер <span class="accent">у вас удома</span></h2>
+      <p class="lead">Ковбаски, булки й соуси, які щодня подають на заправках, у кіно та аеропортах.</p>
+    </div>
+    <div class="split-right">
+      <div class="rows">
+        <div class="row stat-row"><div class="n">01</div><div><h4><b>10 млн</b> хот-догів на місяць</h4><p>Стільки готують з продукції Mr.Grill по всій Україні.</p></div></div>
+        <div class="row stat-row"><div class="n">02</div><div><h4><b>2000+</b> АЗС</h4><p>Мережі заправок по Україні обирають нашу продукцію.</p></div></div>
+        <div class="row stat-row"><div class="n">03</div><div><h4><b>5000+</b> street food точок</h4><p>Кіоски, кав’ярні та кафе працюють з нами щодня.</p></div></div>
+        <div class="row stat-row"><div class="n">04</div><div><h4><b>100%</b> покриття України</h4><p>Заклади по всій країні отримують продукцію нашим транспортом.</p></div></div>
+        <div class="row"><div class="n">05</div><div><h4>Тільки справжнє м’ясо</h4><p>Ті самі рецептури, що й для мереж АЗК та кінотеатрів.</p></div></div>
+        <div class="row"><div class="n">06</div><div><h4>Власне виробництво</h4><p>Контролюємо кожен етап — від сировини до упаковки.</p></div></div>
+        <div class="row"><div class="n">07</div><div><h4>Ціни виробника</h4><p>Купуєте напряму, без націнок магазинів і посередників.</p></div></div>
+        <div class="row"><div class="n">08</div><div><h4>Холодова доставка</h4><p>Возимо в рефрижераторах при −18 °C, тож продукти не розморожуються в дорозі.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= РЕЦЕПТИ ======================= -->
+<!-- Фото страв тимчасові (Unsplash) -->
+<section class="sec" id="recipes">
+  <div class="container">
+    <div class="sec-head">
+      <div><h2 class="h2">Що приготуємо сьогодні?</h2></div>
+      <a href="#catalog" class="btn btn-outline">Весь каталог</a>
+    </div>
+    <div class="occasions" id="recipes-grid"></div>
+  </div>
+</section>
+
+<!-- ======================= КАТАЛОГ ======================= -->
+<section class="sec" id="catalog">
+  <div class="container">
+    <div class="sec-head">
+      <div><h2 class="h2">Ковбаски та сосиски</h2></div>
+      <div class="arrows">
+        <button data-rail="-1" aria-label="Назад"><svg class="icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button data-rail="1" aria-label="Вперед"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail">
+      <article class="product"><div class="img"><img class="pack" src="assets/pack-premiera.webp" alt="Сосиски «Прем’єра»" loading="lazy"><img class="tag-img" src="assets/tag-hit.svg" alt="Хіт продажів"><button class="fav" aria-label="В обране"><svg viewBox="0 0 40 40" fill="none"><path d="M20 28.5 18.71 27.35C14.13 23.28 11.11 20.59 11.11 17.3c0-2.69 2.15-4.8 4.89-4.8 1.55 0 3.03.71 4 1.82.97-1.11 2.45-1.82 4-1.82 2.74 0 4.89 2.11 4.89 4.8 0 3.3-3.02 5.98-7.6 10.06z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="price-badge"><div class="v">99<sup>90</sup></div><div class="u">₴/уп</div></div></div><div class="info"><h4>Сосиски «Прем’єра»</h4><div class="spec">Варені · 330 г</div></div><button class="buy-btn"><img src="assets/cart.svg" alt="">Купити</button></article>
+      <article class="product"><div class="img"><img class="pack" src="assets/pack-hotdog.webp" alt="Сосиски «Ті самі хот-доги»" loading="lazy"><img class="tag-img" src="assets/tag-new.svg" alt="Новинка"><button class="fav" aria-label="В обране"><svg viewBox="0 0 40 40" fill="none"><path d="M20 28.5 18.71 27.35C14.13 23.28 11.11 20.59 11.11 17.3c0-2.69 2.15-4.8 4.89-4.8 1.55 0 3.03.71 4 1.82.97-1.11 2.45-1.82 4-1.82 2.74 0 4.89 2.11 4.89 4.8 0 3.3-3.02 5.98-7.6 10.06z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="price-badge"><div class="v">199<sup>00</sup></div><div class="u">₴/уп</div></div></div><div class="info"><h4>Сосиски «Ті самі хот-доги»</h4><div class="spec">Варені · 345 г</div></div><button class="buy-btn"><img src="assets/cart.svg" alt="">Купити</button></article>
+      <article class="product"><div class="img"><img class="pack" src="assets/pack-dusseldorf.webp" alt="Ковбаски «Дюссельдорфські»" loading="lazy"><button class="fav" aria-label="В обране"><svg viewBox="0 0 40 40" fill="none"><path d="M20 28.5 18.71 27.35C14.13 23.28 11.11 20.59 11.11 17.3c0-2.69 2.15-4.8 4.89-4.8 1.55 0 3.03.71 4 1.82.97-1.11 2.45-1.82 4-1.82 2.74 0 4.89 2.11 4.89 4.8 0 3.3-3.02 5.98-7.6 10.06z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="price-badge"><div class="v">164<sup>00</sup></div><div class="u">₴/уп</div></div></div><div class="info"><h4>Ковбаски «Дюссельдорфські»</h4><div class="spec">Напівкопчені · 330 г</div></div><button class="buy-btn"><img src="assets/cart.svg" alt="">Купити</button></article>
+      <article class="product"><div class="img"><img class="pack" src="assets/pack-dytiachi.webp" alt="Сосиски «Дитячі»" loading="lazy"><button class="fav" aria-label="В обране"><svg viewBox="0 0 40 40" fill="none"><path d="M20 28.5 18.71 27.35C14.13 23.28 11.11 20.59 11.11 17.3c0-2.69 2.15-4.8 4.89-4.8 1.55 0 3.03.71 4 1.82.97-1.11 2.45-1.82 4-1.82 2.74 0 4.89 2.11 4.89 4.8 0 3.3-3.02 5.98-7.6 10.06z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="price-badge"><div class="v">184<sup>00</sup></div><div class="u">₴/уп</div></div></div><div class="info"><h4>Сосиски «Дитячі»</h4><div class="spec">Варені · 300 г</div></div><button class="buy-btn"><img src="assets/cart.svg" alt="">Купити</button></article>
+      <article class="product"><div class="img"><img class="pack" src="assets/pack-doublecheese.webp" alt="Сардельки «Дабл Чіз» з сиром" loading="lazy"><button class="fav" aria-label="В обране"><svg viewBox="0 0 40 40" fill="none"><path d="M20 28.5 18.71 27.35C14.13 23.28 11.11 20.59 11.11 17.3c0-2.69 2.15-4.8 4.89-4.8 1.55 0 3.03.71 4 1.82.97-1.11 2.45-1.82 4-1.82 2.74 0 4.89 2.11 4.89 4.8 0 3.3-3.02 5.98-7.6 10.06z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="price-badge"><div class="v">214<sup>00</sup></div><div class="u">₴/уп</div></div></div><div class="info"><h4>Сардельки «Дабл Чіз» з сиром</h4><div class="spec">Без оболонки · 350 г</div></div><button class="buy-btn"><img src="assets/cart.svg" alt="">Купити</button></article>
+      <article class="product"><div class="img"><img class="pack" src="assets/pack-indychi.webp" alt="Сосиски «Індичі»" loading="lazy"><button class="fav" aria-label="В обране"><svg viewBox="0 0 40 40" fill="none"><path d="M20 28.5 18.71 27.35C14.13 23.28 11.11 20.59 11.11 17.3c0-2.69 2.15-4.8 4.89-4.8 1.55 0 3.03.71 4 1.82.97-1.11 2.45-1.82 4-1.82 2.74 0 4.89 2.11 4.89 4.8 0 3.3-3.02 5.98-7.6 10.06z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button><div class="price-badge"><div class="v">259<sup>00</sup></div><div class="u">₴/уп</div></div></div><div class="info"><h4>Сосиски «Індичі»</h4><div class="spec">Без оболонки · 330 г</div></div><button class="buy-btn"><img src="assets/cart.svg" alt="">Купити</button></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= БАНЕР НА КАТАЛОГ (на всю ширину) ======================= -->
+<section class="cat-banner">
+  <img src="https://images.unsplash.com/photo-1591989330748-777649e84466?w=2000&q=80&auto=format&fit=crop" alt="" loading="lazy">
+  <div class="container cbn-in">
+    <h2 class="h1">Увесь асортимент —<br><span class="accent">за цінами виробника</span></h2>
+    <p>Ковбаски, булки, соуси, бургери та десерти, які щодня обирають заклади по всій Україні. Тепер і для вашого дому.</p>
+    <a href="https://mrgrill.ua/catalog" class="btn btn-primary">Перейти до каталогу <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ======================= ДОСТАВКА (split) ======================= -->
+<section class="sec" id="delivery">
+  <div class="container split">
+    <div class="split-left">
+      <h2 class="h2">Привеземо прямо <span class="accent">до під’їзду</span></h2>
+      <p class="lead">Власними рефрижераторами, наступного дня після замовлення і безкоштовно від 1500 ₴.</p>
+    </div>
+    <div class="split-right">
+      <div class="rows">
+        <div class="row"><div class="n">01</div><div><h4>Власні рефрижератори, до −18 °C</h4><p>Продукція їде замороженою від складу до дверей, без пересадок і кур’єрських служб.</p></div></div>
+        <div class="row"><div class="n">02</div><div><h4>Безкоштовно від 1500 ₴</h4><p>Мінімальне замовлення 1500 ₴, і доставка за нього вже безкоштовна. Жодних доплат.</p></div></div>
+        <div class="row"><div class="n">03</div><div><h4>6 міст із нашими складами</h4><p>Київ, Львів, Одеса, Дніпро, Полтава та Вінниця. Додому возимо лише туди, де є наш склад.</p></div></div>
+        <div class="row"><div class="n">04</div><div><h4>Замовлення до 18:00 — доставка завтра</h4><p>У Києві приймаємо замовлення з неділі (до 17:00) по четвер, а возимо з понеділка по п’ятницю. Графік вашого міста дивіться на сторінці «Доставка та оплата».</p></div></div>
+        <div class="row"><div class="n">05</div><div><h4>Протягом дня з 08:00 до 20:00</h4><p>Водій приїжджає в день доставки за маршрутом. Точний час залежить від маршруту в місті.</p></div></div>
+        <div class="row"><div class="n">06</div><div><h4>SMS з часом приїзду</h4><p>Після 10:00 у день доставки на номер з вашого кабінету прийде SMS з орієнтовним часом прибуття водія.</p></div></div>
+        <div class="row"><div class="n">07</div><div><h4>До під’їзду, без підйому на поверх</h4><p>Водій передає замовлення біля під’їзду. Будь ласка, будьте поруч у день доставки, щоб його прийняти.</p></div></div>
+        <div class="row"><div class="n">08</div><div><h4>Перевірка при водієві</h4><p>Звірте кількість і якість одразу при отриманні. Разом із товаром передаємо видаткову накладну та сертифікати якості.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ======================= МІСТА (червона смуга на всю ширину) ======================= -->
+<section class="cities-band">
+  <div class="container cb-in">
+    <div>
+      <div class="cb-label">Доставка додому зараз у містах</div>
+      <div class="cities"><span>Київ</span><span>Львів</span><span>Одеса</span><span>Дніпро</span><span>Полтава</span><span>Вінниця</span></div>
+    </div>
+    <a href="#" class="btn cb-btn">Перевірити свою адресу <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ======================= ПРОДУКТИ: Французький хот-дог вдома ======================= -->
+<section class="cat-strip">
+  <div class="container">
+    <div class="cs-head"><h2 class="h2">Французький хот-дог вдома</h2><a href="#catalog" class="cs-link">Весь каталог <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="pcats">
+      <a href="https://mrgrill.ua/produkti/sosiski-dlya-hot-dogiv/" class="pcat"><div class="pcat-img"><img src="assets/cat-sausages.png" alt=""></div><h5>Сосиски для хот-догів</h5><div class="pcat-foot"><span class="pcat-cnt">12 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/kovbaski-dlya-hot-dogiv/" class="pcat"><div class="pcat-img"><img src="assets/cat-kovbasky.png" alt=""></div><h5>Ковбаски для хот-догів</h5><div class="pcat-foot"><span class="pcat-cnt">18 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/bulki-dlya-hot-dogiv/" class="pcat"><div class="pcat-img"><img src="assets/cat-bun-french.png" alt=""></div><h5>Булочки для французького хот-дога</h5><div class="pcat-foot"><span class="pcat-cnt">5 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/sousi-all/" class="pcat"><div class="pcat-img pcat-trio"><img src="assets/sauce-cheese.png" alt="Соус «Сирний»"><img src="assets/sauce-ketchup.png" alt="Кетчуп «Томатний класік»"><img src="assets/sauce-mayo.png" alt="Майонез «Преміум»"></div><h5>Соуси</h5><div class="pcat-foot"><span class="pcat-cnt">11 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= ЯК ЗАМОВИТИ (split) ======================= -->
+<section class="sec" id="how">
+  <div class="container split">
+    <div class="split-left">
+      <h2 class="h2">6 кроків до замовлення біля вашого дому</h2>
+      <p class="lead">Від реєстрації до доставки до під’їзду — шість простих кроків.</p>
+      <a href="#" class="btn btn-primary">Зареєструватися</a>
+    </div>
+    <div class="split-right">
+      <div class="rows">
+        <div class="row"><div class="n">01</div><div><h4>Зареєструйтеся</h4><p>На сайті mrgrill.ua або в застосунку Mr.Grill. Потрібні лише ім’я та номер телефону.</p></div></div>
+        <div class="row"><div class="n">02</div><div><h4>Додайте домашню адресу</h4><p>У кабінеті відкрийте «Мої торгові точки» і додайте адресу з типом «Домашня адреса». Її вказуєте один раз.</p></div></div>
+        <div class="row"><div class="n">03</div><div><h4>Зберіть кошик від 1500 ₴</h4><p>Ковбаски, булки, соуси, бургери та готові страви можна поєднувати в одному замовленні.</p></div></div>
+        <div class="row"><div class="n">04</div><div><h4>Оформіть до 18:00</h4><p>Замовлення, оформлене до 18:00 (у неділю до 17:00), привеземо наступного дня за графіком вашого міста.</p></div></div>
+        <div class="row"><div class="n">05</div><div><h4>Оберіть спосіб оплати</h4><p>Готівкою водію, онлайн через WayForPay або за реквізитами. Посилання на оплату чи реквізити прийдуть у SMS.</p></div></div>
+        <div class="row"><div class="n">06</div><div><h4>Отримайте біля під’їзду</h4><p>Водій приїде з 08:00 до 20:00, а після 10:00 надішлемо SMS з орієнтовним часом приїзду.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ПРОДУКТИ: Готуємо бургери вдома ======================= -->
+<section class="cat-strip">
+  <div class="container">
+    <div class="cs-head"><h2 class="h2">Готуємо бургери вдома</h2><a href="#catalog" class="cs-link">Весь каталог <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="pcats">
+      <a href="https://mrgrill.ua/produkti/bezkontaktni-hot-dogi-ta-burgeri/" class="pcat"><div class="pcat-img"><img src="assets/burger-royal.png" alt=""></div><h5>Готові бургери</h5><div class="pcat-foot"><span class="pcat-cnt">16 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/ingredijenti-dlya-burgeriv/" class="pcat"><div class="pcat-img"><img src="assets/burger-bun.png" alt=""></div><h5>Булочки для бургера</h5><div class="pcat-foot"><span class="pcat-cnt">6 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/gotovi-kotlety-dlya-burgera/" class="pcat"><div class="pcat-img"><img src="assets/burger-patty.png" alt=""></div><h5>Котлети для бургера</h5><div class="pcat-foot"><span class="pcat-cnt">6 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/dodatki-dlya-burgera/" class="pcat"><div class="pcat-img"><img src="assets/burger-cheddar.png" alt=""></div><h5>Додатки</h5><div class="pcat-foot"><span class="pcat-cnt">12 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= ОПЛАТА (split) ======================= -->
+<section class="sec" id="payment">
+  <div class="container split">
+    <div class="split-left">
+      <h2 class="h2">Платіть так, як вам зручно</h2>
+      <p class="lead">Готівкою водію без передоплати, онлайн або за реквізитами.</p>
+    </div>
+    <div class="split-right">
+      <div class="rows">
+        <div class="row"><div class="n">01</div><div><h4>Готівкою водію</h4><p>Розраховуєтеся при отриманні, без передоплати.</p></div></div>
+        <div class="row"><div class="n">02</div><div><h4>Немає готівки?</h4><p>Повідомте менеджера, і він надішле посилання для оплати карткою онлайн.</p></div></div>
+        <div class="row"><div class="n">03</div><div><h4>Онлайн через WayForPay</h4><p>Privat24, Monobank, Apple Pay, Google Pay або номер будь-якої картки. Сервіс бере комісію 1%.</p></div></div>
+        <div class="row"><div class="n">04</div><div><h4>За реквізитами</h4><p>Переказ на рахунок ТОВ «Прем’єр Фуд» через банк або касу. Реквізити прийдуть у SMS та на email.</p></div></div>
+        <div class="row"><div class="n">05</div><div><h4>Підтвердіть оплату квитанцією</h4><p>За посиланням із SMS або в кабінеті: «Мої замовлення» → «Завантажити квитанцію оплати». Підійде pdf, doc, png, jpg чи скріншот.</p></div></div>
+        <div class="row"><div class="n">06</div><div><h4>Відвантаження після оплати</h4><p>Якщо платите безготівково, замовлення відвантажимо після надходження оплати.</p></div></div>
+        <div class="row"><div class="n">07</div><div><h4>Змінити спосіб оплати</h4><p>Через бота-помічника на сайті (червона іконка внизу праворуч) або за телефоном +38 (073) 546 57 66.</p></div></div>
+        <div class="row"><div class="n">08</div><div><h4>Документи до замовлення</h4><p>Разом із товаром водій передає видаткову накладну та сертифікати якості.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ПРОДУКТИ: Все для швидкого перекусу ======================= -->
+<section class="cat-strip">
+  <div class="container">
+    <div class="cs-head"><h2 class="h2">Все для швидкого перекусу</h2><a href="#catalog" class="cs-link">Весь каталог <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="pcats">
+      <a href="https://mrgrill.ua/produkti/klab-sendvici/" class="pcat"><div class="pcat-img"><img src="assets/snack-sandwich.png" alt=""></div><h5>Сендвічі</h5><div class="pcat-foot"><span class="pcat-cnt">6 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/vse-dlya-pitsi/" class="pcat"><div class="pcat-img"><img src="assets/snack-calzone.png" alt="Кальцоне"></div><h5>Кальцоне</h5><div class="pcat-foot"><span class="pcat-cnt">6 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/panini-chiabati-ta-bageti/" class="pcat"><div class="pcat-img"><img src="assets/snack-panini.png" alt=""></div><h5>Паніні</h5><div class="pcat-foot"><span class="pcat-cnt">20 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/shaurma/" class="pcat"><div class="pcat-img"><img src="assets/snack-doner.png" alt=""></div><h5>Донери</h5><div class="pcat-foot"><span class="pcat-cnt">3 види</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/pershi-stravy/" class="pcat"><div class="pcat-img"><img src="assets/snack-soup.png" alt=""></div><h5>Перші страви</h5><div class="pcat-foot"><span class="pcat-cnt">4 види</span><span class="pcat-btn">Дивитись всі</span></div></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= ВІДГУКИ (split) ======================= -->
+<section class="sec" id="reviews">
+  <div class="container split">
+    <div class="split-left">
+      <h2 class="h2">Що кажуть покупці</h2>
+      <p class="lead">Відгуки тих, хто вже замовляє продукцію Mr.Grill додому.</p>
+      <div class="rating"><b>4.8</b><div><div class="stars">★★★★★</div><span>середня оцінка покупців</span></div></div>
+    </div>
+    <div class="split-right">
+      <div class="rows reviews-card">
+        <div class="review-row"><div class="stars">★★★★★</div><p>«Діти просили хот-доги «як на заправці», тепер робимо вдома за 5 хвилин. Сосиски соковиті, булочки м’які, смак той самий. Беремо великий набір на тиждень.»</p><div class="who"><b>Олена</b> · Київ</div></div>
+        <div class="review-row"><div class="stars">★★★★★</div><p>«Замовила на день народження сина бургери: булочки, котлети, чеддер. Гості були в захваті, а я не стояла весь вечір біля плити. Доставили вчасно, водій подзвонив заздалегідь.»</p><div class="who"><b>Ірина</b> · Львів</div></div>
+        <div class="review-row"><div class="stars">★★★★★</div><p>«Беру паніні та сендвічі на роботу на кілька днів наперед. Розігрів у мікрохвильовці, і обід готовий. Виходить дешевше, ніж щодня купувати в кав’ярні.»</p><div class="who"><b>Андрій</b> · Дніпро</div></div>
+        <div class="review-row"><div class="stars">★★★★☆</div><p>«Ковбаски на грилі на пікніку розлетілися першими. Мінус один: хотілося б більше гострих варіантів. Але за цю ціну якість дуже гідна.»</p><div class="who"><b>Максим</b> · Одеса</div></div>
+        <div class="review-row"><div class="stars">★★★★★</div><p>«Сподобалось, що можна оплатити при отриманні, а доставка безкоштовна від 1500 ₴. Усе приїхало замороженим і акуратно запакованим. Замовлятиму ще.»</p><div class="who"><b>Наталія</b> · Полтава</div></div>
+        <div class="review-row"><div class="stars">★★★★★</div><p>«Гриль-тости й нагетси тепер постійно лежать у морозилці для ланчбоксу доньки. Швидко, ситно, і дитина їсть із задоволенням.»</p><div class="who"><b>Тетяна</b> · Харків</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ПРОДУКТИ: Ланчбокс до школи ======================= -->
+<section class="cat-strip">
+  <div class="container">
+    <div class="cs-head"><h2 class="h2">Ланчбокс до школи</h2><a href="#catalog" class="cs-link">Весь каталог <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="pcats">
+      <a href="https://mrgrill.ua/produkti/vse-dlya-sendvichiv/" class="pcat"><div class="pcat-img"><img src="assets/lunch-toast.png" alt=""></div><h5>Гриль-тости</h5><div class="pcat-foot"><span class="pcat-cnt">6 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/gotovi-oholodheni-burgery/" class="pcat"><div class="pcat-img"><img src="assets/lunch-burger.png" alt=""></div><h5>Охолоджені бургери</h5><div class="pcat-foot"><span class="pcat-cnt">3 види</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/gotovi-hot-dogy/" class="pcat"><div class="pcat-img"><img src="assets/lunch-hotdog.png" alt=""></div><h5>Готові хот-доги</h5><div class="pcat-foot"><span class="pcat-cnt">3 види</span><span class="pcat-btn">Дивитись всі</span></div></a>
+      <a href="https://mrgrill.ua/produkti/vse-dlya-freeturu/" class="pcat"><div class="pcat-img"><img src="assets/lunch-nuggets.png" alt=""></div><h5>Все для фритюру</h5><div class="pcat-foot"><span class="pcat-cnt">14 видів</span><span class="pcat-btn">Дивитись всі</span></div></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= FAQ (split) ======================= -->
+<section class="sec" id="faq">
+  <div class="container split">
+    <div class="split-left">
+      <div class="contact-card">
+        <h2 class="h2">Залишились питання?</h2>
+        <p>Відділ продажу на зв’язку Пн–Сб, 9:00–18:00.</p>
+        <a href="tel:+380503070791" class="btn btn-primary">+38 (050) 307 07 91</a>
+      </div>
+    </div>
+    <div class="split-right">
+      <div class="faq">
+        <div class="faq-item open"><button class="faq-q">Чи можна замовляти, якщо я не бізнес?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>Так. Зареєструйтеся як звичайний покупець і додайте домашню адресу: у кабінеті відкрийте «Мої торгові точки» і оберіть тип «Домашня адреса».</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">У які міста ви доставляєте додому?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>У Київ, Львів, Одесу, Дніпро, Полтаву та Вінницю, тобто туди, де є наші склади. Якщо вашого міста немає в списку, зателефонуйте у відділ продажу: запропонуємо найближчий варіант.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Яка мінімальна сума замовлення?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>1500 ₴. Від цієї суми доставка безкоштовна, тож окремо платити за неї не потрібно.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">До котрої треба оформити замовлення?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>До 18:00, щоб отримати його наступного дня. У Києві замовлення приймаємо з неділі (до 17:00) по четвер, а возимо з понеділка по п’ятницю. Графік інших міст є на сторінці «Доставка та оплата».</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Коли приїде водій?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>У день доставки з 08:00 до 20:00. Після 10:00 на номер з вашого кабінету прийде SMS з орієнтовним часом прибуття.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Водій підніметься до квартири?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>Ні, водій привозить замовлення до під’їзду і не піднімається на поверх. Будь ласка, будьте поруч у день доставки, щоб його прийняти.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Продукти не розморозяться в дорозі?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>Ні. Возимо в рефрижераторах при температурі до −18 °C, тож замовлення їде замороженим від складу до вашого під’їзду.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Як можна оплатити?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>Готівкою водію при отриманні, онлайн через WayForPay (комісія сервісу 1%) або за реквізитами ТОВ «Прем’єр Фуд». Якщо обрали онлайн чи реквізити, прикріпіть квитанцію за посиланням із SMS або в розділі «Мої замовлення».</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Чи можна змінити спосіб оплати?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>Так, доки не минув час прийому замовлень за вашим графіком. Напишіть боту-помічнику на сайті або зателефонуйте за номером +38 (073) 546 57 66.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Як зберігати продукцію вдома?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>Заморожені продукти одразу покладіть у морозильну камеру. Термін і умови зберігання вказані на упаковці, там же є інструкція з приготування.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Чи можна повернути товар?<span class="pm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><div><p>Ні: згідно з Постановою КМУ №172 продовольчі товари належної якості не обмінюються й не повертаються. Тому уважно перевірте кількість і якість при водієві. Якщо є питання щодо якості, зателефонуйте у відділ продажу.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ФІНАЛЬНИЙ CTA ======================= -->
+<section class="final">
+    <div class="final-card">
+      <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=2000&q=80&auto=format&fit=crop" alt="">
+      <h2 class="h1">Перше замовлення —<br>вже цього тижня</h2>
+      <p>Зареєструйтеся за хвилину, зберіть кошик від 1500 ₴ і отримайте безкоштовну доставку до під’їзду.</p>
+      <div class="hero-ctas">
+        <a href="#catalog" class="btn btn-primary">Замовити</a>
+        <a href="#how" class="btn btn-outline-white">Детальніше</a>
+      </div>
+    </div>
+</section>
+</main>
+
+<!-- ======================= FOOTER (як на mrgrill.ua) ======================= -->
+<footer class="footer" id="contacts">
+  <div class="container footer-in">
+    <div class="f-col">
+      <div class="f-label">Відділ продажу</div>
+      <a href="tel:+380503070791" class="f-phone">+38 (050) 307 07 91</a>
+      <a href="mailto:sales@premierfood.com.ua" class="f-mail">sales@premierfood.com.ua</a>
+      <div class="f-label" style="margin-top:32px">Графік роботи</div>
+      <div class="f-hours">9:00 - 18:00 ПН-СБ</div>
+      <img class="f-medal" src="https://mrgrill.ua/images/footer/footer-medal.png?v=1774423259" alt="№1 Вибір року 2025">
+      <div class="f-copy">Mr.Grill © 2022-2026. Усі права захищено<br><br>Ознайомитися з <a href="#">політикою конфіденційності</a> та <a href="#">правилами користування сайту</a></div>
+    </div>
+    <div class="f-col">
+      <ul class="f-links"><li><a href="#catalog">Каталог продукції</a></li><li><a href="#">Оренда обладнання</a></li><li><a href="#delivery">Доставка та оплата</a></li><li><a href="#">Про компанію</a></li></ul>
+      <div class="f-by">BY <b>WEZOM</b></div>
+    </div>
+    <div class="f-col">
+      <ul class="f-links"><li><a href="#">Блог</a></li><li><a href="#">Прокачай точку</a></li><li><a href="#contacts">Контакти</a></li><li><a href="#">Інструкції</a></li></ul>
+    </div>
+    <div class="f-col">
+      <div class="socials">
+        <a href="https://www.facebook.com/Mr.Grill.HotDog" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.5V14h2.7v8z"/></svg></a>
+        <a href="https://www.instagram.com/mr.grill.ua" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1C4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15.1 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg></a>
+        <a href="https://www.youtube.com/channel/UCDjmsmL7DdNn9HP9IO0F81w" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.7 3z"/></svg></a>
+      </div>
+      <div class="f-app">
+        <div class="f-label" style="margin-top:48px">Мобільний додаток</div>
+        <div class="stores">
+          <a href="#" class="store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9a4.9 4.9 0 0 0-4.1 2.5c-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.7-4.1zM14 5.2a4.4 4.4 0 0 0 1-3.2 4.5 4.5 0 0 0-2.9 1.5 4.2 4.2 0 0 0-1.1 3.1A3.7 3.7 0 0 0 14 5.2z"/></svg><span><small>Завантажити з</small><b>App Store</b></span></a>
+          <a href="#" class="store"><svg viewBox="0 0 24 24"><path d="M3.6 2.2a1.5 1.5 0 0 0-.6 1.3v17a1.5 1.5 0 0 0 .6 1.3l9.4-9.8z" fill="#2EC4F0"/><path d="m16.2 15.3-3.2-3.3-9.4 9.8c.4.3 1 .3 1.6 0z" fill="#F5304D"/><path d="M20.4 10.6 16.2 8.4 13 12l3.2 3.3 4.2-2.3c1.2-.6 1.2-1.8 0-2.4z" fill="#FFC931"/><path d="M5.2 2.2c-.6-.3-1.2-.3-1.6 0L13 12l3.2-3.6z" fill="#3BD171"/></svg><span><small>Завантажити з</small><b>Google Play</b></span></a>
+        </div>
+      </div>
+    </div>
+    <img class="f-phone-img" src="https://mrgrill.ua/images/footer/footer-app-image.png?v=1749757916" alt="Застосунок Mr.Grill">
+  </div>
+</footer>
+
+<!-- поп-ап рецепта -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" data-close aria-label="Закрити"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-img"><img id="mImg" src="" alt=""></div>
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <div class="eyebrow" id="mMeta"></div>
+        <h3 id="mTitle"></h3>
+        <p id="mText"></p>
+      </div>
+      <div class="sheet-scroll">
+        <div id="mItems"><div class="label">Що знадобиться</div><div id="mList"></div></div>
+        <div id="mRecipe" hidden><div class="label">Як приготувати</div><ol class="steps-list" id="mSteps"></ol></div>
+      </div>
+      <div class="sheet-foot">
+        <div class="total"><span id="mCount"></span><b id="mTotal"></b></div>
+        <div class="foot-btns">
+          <button class="btn btn-primary" id="mAdd">Додати все в кошик</button>
+          <button class="btn btn-outline-dark" id="mToggle">Читати рецепт</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"><i>✓</i><span id="toastText"></span></div>
+
+<!-- плаваючі кнопки -->
+<div class="floats">
+  <a href="tel:+380503070791" class="fl call" aria-label="Подзвонити"><svg viewBox="0 0 24 24" style="fill:#fff;width:24px;height:24px"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6a1 1 0 0 0-1 .2l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .3-1A11 11 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg></a>
+  <a href="#" class="fl" aria-label="Чат"><svg viewBox="0 0 24 24" style="fill:#fff;width:22px;height:22px"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2z"/></svg></a>
+  <button class="fl-up" id="up"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m6 15 6-6 6 6"/></svg>Вгору</button>
+</div>
+
+<script>
+// ---------- HERO-слайдер: автоперемикання + підписи ----------
+const SLIDE_TIME=6000;
+const caps=[
+  {tag:'Для школи',title:'Смачний перекус<br><span>до школи</span>',sub:'Бургери та хот-доги, які діти з’їдають до крихти. Справжнє м’ясо від виробника — за оптовою ціною.'},
+  {tag:'Вечеря з сім’єю',title:'Вечеря, що збирає<br><span>усіх за столом</span>',sub:'Соковиті бургери за 10 хвилин, як у ресторані, тільки вдома і для всієї родини.'},
+  {tag:'Перекус на роботу',title:'Ситний обід<br><span>без черг</span>',sub:'Сендвічі, паніні та бургери, які зручно взяти з собою в офіс чи на зміну.'},
+  {tag:'З друзями',title:'Перекус для<br><span>вечора з друзями</span>',sub:'Піца, хот-доги та нагетси, які готуються за кілька хвилин.'},
+  {tag:'Доставка додому',title:'Ціни виробника —<br><span>безкоштовно</span> додому',sub:'Привеземо до під’їзду в рефрижераторі. Доставка безкоштовна для замовлень від 1500 ₴.'}
+];
+const hero=document.getElementById('hero'),slides=[...hero.querySelectorAll('.slide')],dots=[...hero.querySelectorAll('.dot')];
+const cap=document.getElementById('caption'),capTitle=document.getElementById('capTitle'),capSub=document.getElementById('capSub');
+let cur=0,timer;
+function go(i){
+  i=(i+slides.length)%slides.length;
+  if(i!==cur){
+    slides[cur].classList.remove('active');dots[cur].classList.remove('active');
+    cur=i;slides[cur].classList.add('active');dots[cur].classList.add('active');
+    cap.classList.add('out');
+    setTimeout(()=>{const c=caps[cur];capTitle.innerHTML=c.title;capSub.textContent=c.sub;cap.classList.remove('out')},420);
+  }
+  clearInterval(timer);timer=setInterval(()=>go(cur+1),SLIDE_TIME);
+}
+dots.forEach((d,k)=>d.onclick=()=>go(k));
+let sx=null;hero.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
+go(0);
+
+// ---------- header / кнопка «Вгору» ----------
+const header=document.getElementById('header'),up=document.getElementById('up');
+addEventListener('scroll',()=>{header.classList.toggle('scrolled',scrollY>10);up.classList.toggle('show',scrollY>800)},{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+// ---------- мобільне меню ----------
+const mnav=document.getElementById('mnav');
+document.getElementById('burger').onclick=()=>mnav.classList.add('open');
+document.getElementById('mclose').onclick=()=>mnav.classList.remove('open');
+mnav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mnav.classList.remove('open')));
+
+// ---------- каталог ----------
+const rail=document.getElementById('rail');
+document.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>{const w=rail.querySelector('.product').offsetWidth+20;rail.scrollBy({left:w*b.dataset.rail,behavior:'smooth'})});
+
+// ---------- РЕЦЕПТИ + ПОП-АП «додати все в кошик» ----------
+// Ціни — з чорновика лендингу / основного сайту (за 1 шт). Фото страв тимчасові.
+const SAUS='assets/product-sausage.png';
+const ICON={
+  sauce:'<path d="M16 5h8v5h-8zM15 10h10l2 6v16a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V16z"/><path d="M13 21h14v7H13z"/>',
+  dip:'<path d="M8 18h24l-3 12a3 3 0 0 1-3 2H14a3 3 0 0 1-3-2z"/><path d="M8 18c4-3 20-3 24 0M15 14c1-3 3-4 5-4s4 1 5 4"/>',
+  burger:'<path d="M7 17c0-6 6-9 13-9s13 3 13 9z"/><path d="M5 21h30M6 25c3-2 5 2 8 0s5 2 8 0 5 2 8 0 3 1 4 0"/><path d="M7 29h26v1a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"/>',
+  panini:'<path d="M5 14l15-6 15 6-15 6z"/><path d="M5 14v6l15 6 15-6v-6M5 20v6l15 6 15-6v-6"/>'
+};
+const P={
+  premiera:{n:'Сосиски для хот-догу “Прем’єра”',s:'Ø23мм / 26см / 540г',p:25.01,img:'assets/pack-premiera.webp'},
+  frank:{n:'Ковбаски “Франкфуртські оригінальні”',s:'Ø23мм / 18см / 600г',p:14.73,img:'assets/pack-hotdog.webp'},
+  duss:{n:'Ковбаски “Дюссельдорфські з сиром”',s:'Ø23мм / 18см / 600г',p:18.51,img:'assets/pack-dusseldorf.webp'},
+  bier:{n:'Ковбаски “Бірвурст”',s:'Ø23мм / 24см / 520г',p:28.06,img:'assets/pack-dytiachi.webp'},
+  cheese:{n:'Чізбургер “Яловичий”',s:'132г',p:43.56,img:'assets/pack-doublecheese.webp'},
+  panini:{n:'Фреш паніні з лікарською ковбасою',s:'21см / 215г',p:42.00,img:'assets/prod-panini-bun.png'},
+  bbq:{n:'Кетчуп томатний “Барбекю-пікант”',s:'560г',p:68.04,img:'assets/prod-mayo.png'},
+  mayo:{n:'Майонез “Преміум” 50%',s:'500г',p:73.92,img:'assets/prod-mayo.png'},
+  dip:{n:'Кетчуп-діп',s:'24–28г',p:6.66,img:'assets/prod-mayo.png'}
+};
+const RECIPES=[
+  {img:'https://images.unsplash.com/photo-1599599810694-b5b37304c041',tag:'До школи',time:'10 хв',port:'4 порції',
+   title:'Хот-дог у ланчбокс',text:'Класичний хот-дог, який діти з’їдають до крихти. Готується, поки збираєте портфель.',
+   items:[['premiera',4],['dip',4],['mayo',1]],
+   steps:['Відваріть або обсмажте сосиски 3–4 хвилини.','Розріжте булку вздовж, злегка підсушіть на сковороді.','Покладіть сосиску, додайте кетчуп-діп і трохи майонезу.','Загорніть у пергамент — і в ланчбокс.']},
+  {img:'https://images.unsplash.com/photo-1757834787931-ddd70f3379a5',tag:'Вечеря з сім’єю',time:'15 хв',port:'4 порції',
+   title:'Бургер-вечір удома',text:'Соковиті чізбургери з яловичиною — як у ресторані, тільки за вашим столом.',
+   items:[['cheese',4],['bbq',1],['dip',4]],
+   steps:['Розігрійте чізбургери в духовці при 180 °C 8–10 хвилин.','Поки гріються — наріжте свіжі овочі та картоплю фрі.','Додайте соус «Барбекю-пікант» до бургера.','Подавайте гарячими разом із діпами.']},
+  {img:'https://images.unsplash.com/photo-1621852004158-f3bc188ace2d',tag:'Перекус на роботу',time:'5 хв',port:'2 порції',
+   title:'Гарячі паніні з собою',text:'Хрусткі паніні, які легко розігріти в офісі й з’їсти без зайвого посуду.',
+   items:[['panini',2],['dip',2]],
+   steps:['Розморозьте паніні в холодильнику з вечора.','Розігрійте в контактному грилі або на сковороді 3–4 хвилини.','Загорніть у фольгу, візьміть діп — обід готовий.']},
+  {img:'https://images.unsplash.com/photo-1591989330748-777649e84466',tag:'На пікнік',time:'20 хв',port:'6 порцій',
+   title:'Ковбаски на грилі',text:'Набір ковбасок для мангалу: класика, з сиром і пряний бірвурст.',
+   items:[['frank',6],['duss',6],['bier',4],['bbq',1]],
+   steps:['Розпаліть гриль до рівного жару без відкритого полум’я.','Викладіть ковбаски та смажте 8–10 хвилин, регулярно перевертаючи.','Ковбаски з сиром смажте на меншому жарі, щоб сир не витік.','Подавайте з соусом «Барбекю-пікант» і свіжими овочами.']}
+];
+const fmt=n=>n.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₴';
+const thumb=p=>p.img?`<img src="${p.img}" alt="">`:`<svg viewBox="0 0 40 40">${ICON[p.icon]}</svg>`;
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+
+// картки
+document.getElementById('recipes-grid').innerHTML=RECIPES.map((r,i)=>`
+  <button class="occ" data-r="${i}" aria-label="${r.title}">
+    <img src="${r.img}?w=900&q=80&auto=format&fit=crop" alt="" loading="lazy">
+    <div class="meta"><span>${r.time}</span><span>${r.port}</span></div>
+    <span class="go"><svg class="icon" viewBox="0 0 24 24" style="color:#fff"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    <p style="margin:0 0 6px;opacity:.75;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">${r.tag}</p>
+    <h3>${r.title}</h3>
+    <span class="cnt">${r.items.length} ${plural(r.items.length,'продукт','продукти','продуктів')} Mr.Grill</span>
+  </button>`).join('');
+
+// модалка
+const modal=document.getElementById('modal'),$=id=>document.getElementById(id);
+let curR=null,qty=[];
+function renderItems(){
+  const r=RECIPES[curR];
+  $('mList').innerHTML=r.items.map(([k],i)=>{const p=P[k];return `
+    <div class="item${qty[i]?'':' zero'}">
+      <div class="thumb">${thumb(p)}</div>
+      <div><h5>${p.n}</h5><div class="sub">${p.s}</div><div class="pr">${fmt(p.p)} <span class="sub">/шт</span></div></div>
+      <div class="right"><div class="step"><button data-q="${i}" data-d="-1" aria-label="Менше">−</button><b>${qty[i]}</b><button data-q="${i}" data-d="1" aria-label="Більше">+</button></div><div class="sum">${fmt(p.p*qty[i])}</div></div>
+    </div>`}).join('');
+  const total=r.items.reduce((s,[k],i)=>s+P[k].p*qty[i],0),cnt=qty.reduce((a,b)=>a+b,0);
+  $('mTotal').textContent=fmt(total);
+  $('mCount').textContent=`${cnt} шт у наборі`;
+  $('mAdd').disabled=!cnt;$('mAdd').style.opacity=cnt?1:.5;
+}
+function openRecipe(i){
+  curR=i;const r=RECIPES[i];qty=r.items.map(x=>x[1]);
+  $('mImg').src=r.img+'?w=1200&q=80&auto=format&fit=crop';
+  $('mMeta').textContent=`${r.tag} · ${r.time} · ${r.port}`;
+  $('mTitle').textContent=r.title;$('mText').textContent=r.text;
+  $('mSteps').innerHTML=r.steps.map(s=>`<li><span>${s}</span></li>`).join('');
+  showRecipe(false);renderItems();
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');
+}
+function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
+function showRecipe(on){$('mRecipe').hidden=!on;$('mItems').hidden=on;$('mToggle').textContent=on?'До продуктів':'Читати рецепт';modal.querySelector('.sheet-scroll').scrollTop=0}
+document.querySelectorAll('.occ[data-r]').forEach(c=>c.onclick=()=>openRecipe(+c.dataset.r));
+modal.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('mList').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q;qty[i]=Math.max(0,qty[i]+ +b.dataset.d);renderItems()};
+$('mToggle').onclick=()=>showRecipe($('mRecipe').hidden);
+
+// кошик (демо-лічильник) + тост
+let cartCount=0;const badge=$('cartBadge');let tt;
+function addToCart(n,text){
+  cartCount+=n;badge.textContent=cartCount;badge.classList.add('show');badge.classList.remove('bump');void badge.offsetWidth;badge.classList.add('bump');
+  $('toastText').textContent=text;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2600);
+}
+$('mAdd').onclick=()=>{const r=RECIPES[curR],n=qty.reduce((a,b)=>a+b,0),sum=r.items.reduce((s,[k],i)=>s+P[k].p*qty[i],0);addToCart(n,`Додано в кошик: ${n} шт на ${fmt(sum)}`);closeModal()};
+document.querySelectorAll('.product:not(.out) .buy-btn').forEach(b=>b.onclick=()=>addToCart(1,'Товар додано в кошик'));
+document.querySelectorAll('.product .fav').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+
+// ---------- секції зі скролом: ліва стоїть, права прокручується в межах лівої ----------
+const splits=[...document.querySelectorAll('.split')];
+splits.forEach(sp=>{const r=sp.querySelector('.split-right');const t=document.createElement('div');t.className='track';while(r.firstChild)t.appendChild(r.firstChild);r.appendChild(t)});
+function setupPins(){
+  splits.forEach(sp=>{
+    const sec=sp.parentElement,right=sp.querySelector('.split-right'),track=right.querySelector('.track');
+    sec.style.height='';track.style.transform='';sp._ov=0;
+    if(innerWidth<=1100){sp.classList.remove('pin');return}
+    sp.classList.add('pin');
+    const ov=Math.max(0,track.scrollHeight-right.clientHeight);
+    if(!ov){sp.classList.remove('pin');return}
+    sp._ov=ov;
+    sec.style.height=(parseFloat(getComputedStyle(sec).paddingTop)+sp.offsetHeight+ov)+'px';
+  });
+  movePins();
+}
+function movePins(){
+  splits.forEach(sp=>{
+    if(!sp._ov)return;
+    const sec=sp.parentElement,top=parseFloat(getComputedStyle(sp).top);
+    const start=sec.getBoundingClientRect().top+parseFloat(getComputedStyle(sec).paddingTop)-top;
+    const y=Math.min(sp._ov,Math.max(0,-start));
+    sp.querySelector('.track').style.transform=`translateY(${-y}px)`;
+  });
+}
+addEventListener('scroll',movePins,{passive:true});
+addEventListener('resize',setupPins);
+addEventListener('load',setupPins);
+setupPins();
+
+// ---------- FAQ ----------
+document.querySelectorAll('.faq-q').forEach(q=>q.onclick=()=>{q.parentElement.classList.toggle('open');setTimeout(setupPins,320)});
+
+/* ---------- плавна поява секцій ---------- */
+(()=>{
+  if(!('IntersectionObserver' in window))return;
+  const els=[...document.querySelectorAll('main > section:not(.hero), main > nav, .footer')].map(sec=>sec.querySelector(':scope > .container, :scope > .final-card')||sec);
+  document.documentElement.classList.add('reveal-on');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:0});
+  els.forEach(el=>{el.classList.add('rv');io.observe(el)});
+})();
+</script>
+</body>
+</html>
